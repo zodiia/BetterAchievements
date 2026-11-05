@@ -113,6 +113,7 @@ public sealed class Plugin : IDalamudPlugin {
     public AddonLifecycleService AddonLifecycleService { get; private set; }
     public DatabaseService DatabaseService { get; private set; }
     public FateService FateService { get; private set; }
+    public FfxivCollectService FfxivCollectService { get; private set; }
 
     public Configuration Configuration { get; private set; }
 
@@ -151,6 +152,7 @@ public sealed class Plugin : IDalamudPlugin {
         AchievementRouletteService = new AchievementRouletteService(this);
         TrackerService = new TrackerService(this);
         FateService = new FateService();
+        FfxivCollectService = new FfxivCollectService(this);
 
         UiFonts.Initialize();
 

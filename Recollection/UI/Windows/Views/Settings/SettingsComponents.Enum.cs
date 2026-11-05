@@ -41,5 +41,5 @@ public record EnumSetting<T> : Setting<T> where T : struct, Enum {
     public required Func<T, string> ValueName { get; init; }
     public Func<T, string?>? ValueDescription { get; init; }
 
-    public override void Draw(Configuration draft) => SettingsComponents.EnumInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.EnumInput(this, draft);
 }

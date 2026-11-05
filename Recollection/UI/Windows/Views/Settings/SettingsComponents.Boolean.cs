@@ -16,5 +16,5 @@ public static partial class SettingsComponents {
 }
 
 public record BooleanSetting : Setting<bool> {
-    public override void Draw(Configuration draft) => SettingsComponents.BooleanInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.BooleanInput(this, draft);
 }

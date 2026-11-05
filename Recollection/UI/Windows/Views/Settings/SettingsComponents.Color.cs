@@ -19,5 +19,5 @@ public static partial class SettingsComponents {
 }
 
 public record ColorSetting : Setting<Vector4> {
-    public override void Draw(Configuration draft) => SettingsComponents.ColorInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.ColorInput(this, draft);
 }

@@ -53,7 +53,7 @@ public record IntegerSetting<T> : Setting<T> where T : struct, INumberBase<T> {
         IsValid = Validator?.Invoke(value) ?? true;
     }
 
-    public override void Draw(Configuration draft) => SettingsComponents.IntegerInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.IntegerInput(this, draft);
 
     public void Input(Configuration draft) {
         IsValid = T.TryParse(Buffer, NumberStyles.Integer, null, out var value) && (Validator?.Invoke(value) ?? true);
@@ -72,7 +72,7 @@ public record FloatSetting<T> : Setting<T> where T : struct, INumberBase<T>  {
         IsValid = Validator?.Invoke(value) ?? true;
     }
 
-    public override void Draw(Configuration draft) => SettingsComponents.FloatInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.FloatInput(this, draft);
 
     public void Input(Configuration draft) {
         IsValid = T.TryParse(Buffer, NumberStyles.Float, null, out var value) && (Validator?.Invoke(value) ?? true);
@@ -90,7 +90,7 @@ public record TextSetting : Setting<string> {
         IsValid = Validator?.Invoke(Buffer) ?? true;
     }
 
-    public override void Draw(Configuration draft) => SettingsComponents.TextInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.TextInput(this, draft);
 
     public void Input(Configuration draft) {
         IsValid = Validator?.Invoke(Buffer) ?? true;

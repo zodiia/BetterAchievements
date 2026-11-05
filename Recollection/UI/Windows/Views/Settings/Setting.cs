@@ -9,7 +9,7 @@ public interface ISetting {
     bool IsChanged { get; set; }
     bool IsValid { get; }
 
-    void Draw(Configuration draft);
+    void Draw(Plugin plugin, Configuration draft);
     void Load(Configuration draft);
     void Apply(Configuration draft, Configuration configuration);
 }
@@ -24,7 +24,7 @@ public abstract record Setting<T> : ISetting {
     public bool IsChanged { get; set; } = false;
     public bool IsValid { get; protected set; } = true;
 
-    public abstract void Draw(Configuration draft);
+    public abstract void Draw(Plugin plugin, Configuration draft);
     public virtual void Load(Configuration draft) { } // by default nothing needs to be done
 
     public void Update(Configuration draft, T value) {

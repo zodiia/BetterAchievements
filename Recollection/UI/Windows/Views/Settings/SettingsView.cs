@@ -118,6 +118,15 @@ public class SettingsView : IView {
                 Description = "Only useful for development!",
                 Getter = it => it.DisplayIds,
                 Setter = (it, value) => it.DisplayIds = value,
+            },
+            new ButtonSetting {
+                Name = "Export progress to FFXIV Collect",
+                Description = """
+                              Copies to your clipboard your progress in a format that can be imported inside of FFXIV Collect.
+                              To do that, log into your character, then go to "Import progress" and paste that text into the big "Import JSON" text box.
+                              """,
+                ButtonLabel = "Export",
+                OnClick = it => it.FfxivCollectService.ExportProgress(),
             }
         ]),
     ];

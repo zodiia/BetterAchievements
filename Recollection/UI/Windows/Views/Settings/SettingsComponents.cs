@@ -11,7 +11,7 @@ public static partial class SettingsComponents {
         using var disabled = ImRaii.Disabled(setting.IsDisabled?.Invoke(draft) ?? false);
         using var itemWidth = ImRaii.ItemWidth(UiSize.Em(16));
 
-        setting.Draw(draft);
+        setting.Draw(plugin, draft);
         ImGui.Dummy(new Vector2(0, UiSize.Em(0.5f) * plugin.Configuration.UiDensity));
     }
 

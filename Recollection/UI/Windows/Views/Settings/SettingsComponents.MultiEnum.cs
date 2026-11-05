@@ -36,7 +36,7 @@ public record MultiEnumSetting<T> : Setting<IReadOnlySet<T>> where T : struct, E
 
     public override void Load(Configuration draft) => Validate(Getter(draft));
 
-    public override void Draw(Configuration draft) => SettingsComponents.MultiEnumInput(this, draft);
+    public override void Draw(Plugin plugin, Configuration draft) => SettingsComponents.MultiEnumInput(this, draft);
 
     public void Toggle(Configuration draft, T value) {
         var selected = new HashSet<T>(Getter(draft));
