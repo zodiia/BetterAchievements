@@ -79,6 +79,9 @@
         "dependencies": {
           "SQLitePCLRaw.core": "2.1.12"
         }
+      },
+      "recollection.ui": {
+        "type": "Project"
       }
     }
   }

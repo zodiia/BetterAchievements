@@ -32,6 +32,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\Recollection.UI\Recollection.UI.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Update="DalamudPackager" Version="15.0.0" />
         <PackageReference Include="Dapper" Version="2.1.89" />
         <PackageReference Include="MethodTimer.Fody" Version="3.2.3" PrivateAssets="all" Condition="'$(Configuration)' == 'Debug'" />
