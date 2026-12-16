@@ -11,7 +11,7 @@ public static class Pointers {
 
         return *value;
     }
-    
+
     public static unsafe UIState? UiStateInstanceOrNull() {
         return GetOrNull(UIState.Instance());
     }

@@ -34,7 +34,10 @@ public class AddonLifecycleService {
         var atkValuePtrs = values.ToList();
         var name = atkValuePtrs.GetStringAt(0);
         var medal = atkValuePtrs.GetUIntAt(3) switch {
-            0 => FateMedal.Gold, 1 => FateMedal.Silver, 2 => FateMedal.Bronze, _ => FateMedal.Unknown
+            0 => FateMedal.Gold,
+            1 => FateMedal.Silver,
+            2 => FateMedal.Bronze,
+            _ => FateMedal.Unknown
         };
 
         var fate = ExcelSheets.Fate.Value.FirstOrNull(fate => fate.Name.ToString().Equals(name));

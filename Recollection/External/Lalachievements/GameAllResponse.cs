@@ -103,7 +103,7 @@ public sealed record GameAllTables {
             _ => throw new ArgumentException($"No Lalachievements table exists for type {typeof(T).Name}"),
         };
 
-        return (List<T>) table;
+        return (List<T>)table;
     }
 }
 

@@ -61,7 +61,7 @@ public record IntegerSetting<T> : Setting<T> where T : struct, INumberBase<T> {
     }
 }
 
-public record FloatSetting<T> : Setting<T> where T : struct, INumberBase<T>  {
+public record FloatSetting<T> : Setting<T> where T : struct, INumberBase<T> {
     public Func<T, bool>? Validator { get; init; }
 
     public string Buffer = "";

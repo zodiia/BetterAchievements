@@ -9,7 +9,13 @@ using Recollection.UI.Component;
 
 namespace Recollection.UI.Windows.Views;
 
-public class AchievementsView(Plugin plugin, string breadcrumb, List<UnlockableSection> sections, Func<AchievementProgress> progress, VariableHeightClipper clipper) : IView {
+public class AchievementsView(
+    Plugin plugin,
+    string breadcrumb,
+    List<UnlockableSection> sections,
+    Func<AchievementProgress> progress,
+    VariableHeightClipper clipper
+) : IView {
     private const string AchievementListNotLoadedWarning = "Achievement list not loaded, please open the vanilla achievement window once!";
 
     private void DrawHeaderStatsLine(uint obtainedCount, uint totalCount, uint obtainedPoints, uint totalPoints) {
@@ -46,7 +52,7 @@ public class AchievementsView(Plugin plugin, string breadcrumb, List<UnlockableS
         DrawHeaderStatsLine(obtainedCount, totalCount, obtainedPoints, totalPoints);
 
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + UiSize.Em(0.5f));
-        UiComponents.ProgressBar(progressRatio, UiColors.Progress(), insideText: $"{progressRatio * 100 :0.#}%");
+        UiComponents.ProgressBar(progressRatio, UiColors.Progress(), insideText: $"{progressRatio * 100:0.#}%");
     }
 
     private bool DrawWarnings() {
