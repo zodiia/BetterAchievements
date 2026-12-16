@@ -22,23 +22,18 @@ public abstract record ButtonBase : Component {
         if (pressed) {
             OnClickLeft?.Invoke();
         }
-
         if (OnRightClick != null && ImGui.IsItemClicked(ImGuiMouseButton.Right)) {
             OnRightClick.Invoke();
         }
-
         if (OnMiddleClick != null && ImGui.IsItemClicked(ImGuiMouseButton.Middle)) {
             OnMiddleClick.Invoke();
         }
-
         if (OnClickDown != null && ImGui.IsItemActivated()) {
             OnClickDown.Invoke();
         }
-
         if (OnClickUp != null && ImGui.IsItemDeactivated()) {
             OnClickUp.Invoke();
         }
-
         if (OnHover == null && OnHoverStart == null && OnHoverEnd == null) return;
 
         var hovered = ImGui.IsItemHovered();
@@ -46,15 +41,12 @@ public abstract record ButtonBase : Component {
         if (OnHover != null && hovered) {
             OnHover.Invoke();
         }
-
         if (OnHoverStart != null && hovered && !prevHovered) {
             OnHoverStart.Invoke();
         }
-
         if (OnHoverEnd != null && !hovered && prevHovered) {
             OnHoverEnd.Invoke();
         }
-
         prevHovered = hovered;
     }
 }
@@ -66,11 +58,9 @@ public record Button : ButtonBase {
 
     public override void Init(Context ctx) {
         ctx.CheckKeyDuplication(Key);
-
         if (Small && Size != default) {
             ctx.Log.Warning($"Button '{Key}' cannot be small and have a defined size");
         }
-
         Label += $"##{Key}";
     }
 
@@ -85,11 +75,12 @@ public record InvisibleButton : ButtonBase, IContainerComponent {
 
     public override void Init(Context ctx) {
         ctx.CheckKeyDuplication(Key);
+        base.Init(ctx);
     }
 
     public override void Render(Context ctx) {
         var start = ImGui.GetCursorPos();
-        Children.RenderAll(ctx);
+        base.Render(ctx);
         var end = ImGui.GetCursorPos();
         ImGui.SetCursorPos(start);
         CheckEvents(ImGui.InvisibleButton(Key, end - start, Flags));
@@ -135,7 +126,6 @@ public record ColorButton : ButtonBase {
 
     public override void Init(Context ctx) {
         ctx.CheckKeyDuplication(Key);
-
         Tooltip += $"##{Key}";
     }
 

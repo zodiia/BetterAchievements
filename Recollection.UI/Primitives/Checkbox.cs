@@ -24,7 +24,7 @@ public record Checkbox : Component {
             OnChange();
         }
         if (MixedState != null) {
-            ImGuiP.PushItemFlag(ImGuiItemFlags.MixedValue, false);
+            ImGuiP.PopItemFlag();
         }
     }
 }

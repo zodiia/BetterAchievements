@@ -33,10 +33,6 @@ public record SwitchRoute : ContainerComponent {
 
     public override void Init(Context ctx) {
         ctx.CheckKeyDuplication(Key);
-        Children.InitAll(ctx);
-    }
-
-    public override void Render(Context ctx) {
-        Children.RenderAll(ctx);
+        base.Init(ctx);
     }
 }
