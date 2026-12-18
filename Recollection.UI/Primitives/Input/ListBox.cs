@@ -1,15 +1,13 @@
 using System.Numerics;
-using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Recollection.UI.Library;
 
-namespace Recollection.UI.Primitives;
+namespace Recollection.UI.Primitives.Input;
 
-public record Combo : ContainerComponent {
+public record ListBox : ContainerComponent {
     public required string Key { get; init; }
     public string Label { get; set; } = "";
-    public Func<string?>? PreviewValue { get; init; } = null;
-    public ImGuiComboFlags Flags { get; init; } = ImGuiComboFlags.None;
+    public Vector2 Size { get; init; } = default;
 
     public override void Init(Context ctx) {
         ctx.CheckKeyDuplication(Key);
@@ -19,8 +17,8 @@ public record Combo : ContainerComponent {
     }
 
     public override void Render(Context ctx) {
-        using var display = ImRaii.Combo(Label, PreviewValue?.Invoke(), Flags);
-        if (!display) return;
+        using var listBox = ImRaii.ListBox(Label, Size);
+        if (!listBox) return;
 
         base.Render(ctx);
     }

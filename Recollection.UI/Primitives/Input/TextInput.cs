@@ -1,9 +1,8 @@
 using System.Numerics;
-using System.Text;
 using Dalamud.Bindings.ImGui;
 using Recollection.UI.Library;
 
-namespace Recollection.UI.Primitives;
+namespace Recollection.UI.Primitives.Input;
 
 public delegate void TextInputOnCompletion(int cursorPos);
 
@@ -19,29 +18,32 @@ public record TextInput : Component {
     public string? Placeholder { get; init; } = null;
     public int MaxLength { get; init; } = 512;
     public Vector2 Size { get; init; } = Vector2.Zero;
-    public ImGuiInputTextFlags Flags { get; set; } = ImGuiInputTextFlags.None;
+    public ImGuiInputTextFlags AdditionalFlags { get; init; } = ImGuiInputTextFlags.None;
     public bool Multiline { get; init; } = false;
     public TextInputOnCompletion? OnCompletion { get; init; } = null;
     public TextInputOnHistory? OnHistory { get; init; } = null;
     public TextInputOnEdit? OnEdit { get; init; } = null;
+
+    private ImGuiInputTextFlags flags = ImGuiInputTextFlags.None;
 
     public override void Init(Context ctx) {
         ctx.CheckKeyDuplication(Key);
 
         Label += $"##{Key}";
         if (Multiline) {
-            Flags |= (ImGuiInputTextFlags)ImGuiInputTextFlagsPrivate.Multiline;
+            flags |= (ImGuiInputTextFlags)ImGuiInputTextFlagsPrivate.Multiline;
         }
         if (OnCompletion != null) {
-            Flags |= ImGuiInputTextFlags.CallbackCompletion;
+            flags |= ImGuiInputTextFlags.CallbackCompletion;
         }
         if (OnHistory != null) {
-            Flags |= ImGuiInputTextFlags.CallbackHistory;
+            flags |= ImGuiInputTextFlags.CallbackHistory;
         }
+        flags |= AdditionalFlags;
     }
 
     public override void Render(Context _) {
-        if (ImGui.InputTextEx(Label, Placeholder, ref Value(), MaxLength, Size, Flags, DispatchEvent) && OnEdit != null) {
+        if (ImGui.InputTextEx(Label, Placeholder, ref Value(), MaxLength, Size, flags, DispatchEvent) && OnEdit != null) {
             OnEdit();
         }
     }

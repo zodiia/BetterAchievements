@@ -2,7 +2,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Recollection.UI.Library;
 
-namespace Recollection.UI.Primitives;
+namespace Recollection.UI.Primitives.Input;
 
 public record ScalarSlider<T> : Component where T : unmanaged, IBinaryNumber<T> {
     public required string Key { get; init; }

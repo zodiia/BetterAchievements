@@ -1,7 +1,7 @@
 using Dalamud.Bindings.ImGui;
 using Recollection.UI.Library;
 
-namespace Recollection.UI.Primitives;
+namespace Recollection.UI.Primitives.Input;
 
 public record Radio<T> : Component {
     public required RefGetter<T> Value { get; init; }

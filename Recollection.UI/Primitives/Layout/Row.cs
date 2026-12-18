@@ -1,7 +1,7 @@
 using Dalamud.Bindings.ImGui;
 using Recollection.UI.Library;
 
-namespace Recollection.UI.Primitives;
+namespace Recollection.UI.Primitives.Layout;
 
 public record Row : ContainerComponent {
     public override void Render(Context ctx) {
